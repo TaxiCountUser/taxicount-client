@@ -118,6 +118,13 @@ h2 { font-size: clamp(2rem, 5.2vw, 4.2rem); }
 
 footer { margin-top: 2.5rem; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: .9rem; color: var(--crema-88); }
 footer a { text-underline-offset: 3px; }
+/* Xarxes socials: cada icona amb el seu logo i el seu color, enllaç a @taxicountapp. */
+.social { margin-top: 2.2rem; display: flex; gap: 18px; justify-content: center; }
+.social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(254, 247, 236, 0.1); transition: transform .2s, background .2s; }
+.social a:hover, .social a:focus-visible { transform: translateY(-2px); background: rgba(254, 247, 236, 0.2); }
+.social a:focus-visible { outline: 2px solid var(--ambre); outline-offset: 3px; }
+.social svg { width: 32px; height: 32px; display: block; }
+.end footer { margin-top: 1.2rem; }
 
 /* Estat de la secció (l'omple main.js). Només amb html.js: sense JS o si main.js no arrenca, tot visible. */
 .js .copy > * { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }

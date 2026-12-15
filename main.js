@@ -49,6 +49,7 @@ const I18N = {
     alt_flota: 'Panell del titular amb els cotxes i les carreres de la flota',
     meter_aria: '15 dies gratis; 3 € per conductor al mes o 30 € l\'any; amb el codi TAXICOUNT50, 15 € el primer any',
     foot_privacy: 'Política de privacitat',
+    social_aria: 'TaxiCount a les xarxes socials', social_ig: 'TaxiCount a Instagram', social_tt: 'TaxiCount a TikTok', social_yt: 'TaxiCount a YouTube', social_fb: 'TaxiCount a Facebook',
     title: 'TaxiCount — Parla i apunta la carrera',
   },
   es: {
@@ -83,6 +84,7 @@ const I18N = {
     alt_flota: 'Panel del titular con los coches y las carreras de la flota',
     meter_aria: '15 días gratis; 3 € por conductor al mes o 30 € al año; con el código TAXICOUNT50, 15 € el primer año',
     foot_privacy: 'Política de privacidad',
+    social_aria: 'TaxiCount en redes sociales', social_ig: 'TaxiCount en Instagram', social_tt: 'TaxiCount en TikTok', social_yt: 'TaxiCount en YouTube', social_fb: 'TaxiCount en Facebook',
     title: 'TaxiCount — Habla y apunta la carrera',
   },
 };
@@ -99,6 +101,8 @@ function setLang(lang) {
   });
   document.querySelectorAll('[data-i18n-alt]').forEach((el) => { const k = el.dataset.i18nAlt; if (d[k]) el.alt = d[k]; });
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const k = el.dataset.i18nAria; if (d[k]) el.setAttribute('aria-label', d[k]); });
+  // La política de privacitat (backend /privacy) també va en l'idioma de la web.
+  document.querySelectorAll('a[data-privacy]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('lang', sl); a.href = u.toString(); });
   document.documentElement.lang = lang; document.title = d.title;
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   try { localStorage.setItem('tc_lang', lang); } catch {}
