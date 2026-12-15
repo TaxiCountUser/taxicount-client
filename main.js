@@ -51,6 +51,7 @@ const I18N = {
     foot_privacy: 'Política de privacitat',
     social_aria: 'TaxiCount a les xarxes socials', social_ig: 'TaxiCount a Instagram', social_tt: 'TaxiCount a TikTok', social_yt: 'TaxiCount a YouTube', social_fb: 'TaxiCount a Facebook',
     title: 'TaxiCount — Parla i apunta la carrera',
+    desc: 'Dicta el teu servei i TaxiCount l\'apunta. L\'app dels taxistes: registre per veu, jornada, flota i informes per a la gestoria. 15 dies gratis.', route_aria: 'Recorregut',
   },
   es: {
     hero_h: 'Habla y apunta la carrera.',
@@ -86,6 +87,7 @@ const I18N = {
     foot_privacy: 'Política de privacidad',
     social_aria: 'TaxiCount en redes sociales', social_ig: 'TaxiCount en Instagram', social_tt: 'TaxiCount en TikTok', social_yt: 'TaxiCount en YouTube', social_fb: 'TaxiCount en Facebook',
     title: 'TaxiCount — Habla y apunta la carrera',
+    desc: 'Dicta tu servicio y TaxiCount lo apunta. La app de los taxistas: registro por voz, jornada, flota e informes para la gestoría. 15 días gratis.', route_aria: 'Recorrido',
   },
 };
 function setLang(lang) {
@@ -104,6 +106,8 @@ function setLang(lang) {
   // La política de privacitat (backend /privacy) també va en l'idioma de la web.
   document.querySelectorAll('a[data-privacy]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('lang', sl); a.href = u.toString(); });
   document.documentElement.lang = lang; document.title = d.title;
+  // Descripció per a Google i per quan es comparteix l'enllaç.
+  document.querySelector('meta[name="description"]')?.setAttribute('content', d.desc);
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   try { localStorage.setItem('tc_lang', lang); } catch {}
 }

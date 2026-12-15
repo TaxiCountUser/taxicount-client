@@ -121,15 +121,15 @@
     "Explica-m'ho una mica més, si us plau: amb tan poc text a l'equip li costarà ajudar-te."
    ],
    "ticket_done": [
-    "Fet. L'he enviat a revisió i l'he elevat a un agent. Et respondrà tan aviat com pugui. Veuràs la resposta a Ajustos → «Informar d'un error», i et rebràs un avís.",
-    "Llest, tiquet creat. L'he passat a un agent de l'equip i et contestarà al més aviat possible. El tens a Ajustos → «Informar d'un error»."
+    "Fet. L'he enviat a revisió i l'he elevat a un agent. Et respondrà tan aviat com pugui. Veuràs la resposta a Configuració → «Informar d'un error», i et rebràs un avís.",
+    "Llest, tiquet creat. L'he passat a un agent de l'equip i et contestarà al més aviat possible. El tens a Configuració → «Informar d'un error»."
    ],
    "ticket_declined": [
     "Cap problema. Continua preguntant-me el que necessitis.",
     "D'acord. Si canvies d'idea, digues-me «vull crear un tiquet»."
    ],
    "ticket_error": [
-    "Uf, no he pogut crear el tiquet (sense connexió?). Torna-ho a provar d'aquí a una estona o ves a Ajustos → «Informar d'un error»."
+    "Uf, no he pogut crear el tiquet (sense connexió?). Torna-ho a provar d'aquí a una estona o ves a Configuració → «Informar d'un error»."
    ],
    "same_again": [
     "T'estic donant la mateixa resposta un altre cop, potser no és el que necessites."
@@ -1425,9 +1425,9 @@
     ]
    },
    "a": {
-    "es": "Ve a Ajustes (⚙️ arriba a la derecha) → «Cambiar contraseña». Mínimo 6 caracteres. Si te dieron una contraseña temporal, la app te pide cambiarla la primera vez que entras.",
-    "ca": "Ves a Ajustos (⚙️ a dalt a la dreta) → «Canviar contrasenya». Mínim 6 caràcters. Si et van donar una contrasenya temporal, l'app et demana canviar-la el primer cop que entres.",
-    "en": "Go to Settings (⚙️ top right) → “Change password”. At least 6 characters. If you were given a temporary password, the app asks you to change it the first time you log in."
+    "es": "Ve a Ajustes (⚙️ arriba a la derecha) → «Cambiar contraseña». Mínimo 8 caracteres. Si te dieron una contraseña temporal, la app te pide cambiarla la primera vez que entras.",
+    "ca": "Ves a Configuració (⚙️ a dalt a la dreta) → «Canviar contrasenya». Mínim 8 caràcters. Si et van donar una contrasenya temporal, l'app et demana canviar-la el primer cop que entres.",
+    "en": "Go to Settings (⚙️ top right) → “Change password”. At least 8 characters. If you were given a temporary password, the app asks you to change it the first time you log in."
    }
   },
   "username": {
@@ -1453,7 +1453,7 @@
    },
    "a": {
     "es": "En Ajustes → «Usuario» puedes elegir un nombre de usuario para entrar sin escribir el email. Si sale «Ese nombre de usuario ya está en uso», prueba otro (por ejemplo, añadiendo un número).",
-    "ca": "A Ajustos → «Usuari» pots triar un nom d'usuari per entrar sense escriure l'email. Si surt «Aquest nom d'usuari ja està en ús», prova'n un altre (per exemple, afegint-hi un número).",
+    "ca": "A Configuració → «Usuari» pots triar un nom d'usuari per entrar sense escriure l'email. Si surt «Aquest nom d'usuari ja està en ús», prova'n un altre (per exemple, afegint-hi un número).",
     "en": "In Settings → “Username” you can choose a username to log in without typing your email. If it says it's already taken, try another one (e.g. add a number)."
    }
   },
@@ -1660,9 +1660,9 @@
     ]
    },
    "a": {
-    "es": "En «Conductores» toca al conductor. Puedes «Editar nombre», cambiar «Usuario y contraseña» (deja la contraseña vacía si no quieres cambiarla; mínimo 6 caracteres) y «Asignar vehículos». Dale el usuario y la nueva contraseña y que pruebe otra vez.",
-    "ca": "A «Conductors» toca el conductor. Pots «Editar nom», canviar «Usuari i contrasenya» (deixa la contrasenya buida si no la vols canviar; mínim 6 caràcters) i «Assignar vehicles». Dona-li l'usuari i la contrasenya nova i que ho torni a provar.",
-    "en": "In “Drivers” tap the driver. You can “Edit name”, change “Username and password” (leave the password empty to keep it; minimum 6 characters) and “Assign vehicles”. Give them the username and new password and let them try again."
+    "es": "En «Conductores» toca al conductor. Puedes «Editar nombre», cambiar «Usuario y contraseña» (deja la contraseña vacía si no quieres cambiarla; mínimo 8 caracteres) y «Asignar vehículos». Dale el usuario y la nueva contraseña y que pruebe otra vez.",
+    "ca": "A «Conductors» toca el conductor. Pots «Editar nom», canviar «Usuari i contrasenya» (deixa la contrasenya buida si no la vols canviar; mínim 8 caràcters) i «Assignar vehicles». Dona-li l'usuari i la contrasenya nova i que ho torni a provar.",
+    "en": "In “Drivers” tap the driver. You can “Edit name”, change “Username and password” (leave the password empty to keep it; minimum 8 characters) and “Assign vehicles”. Give them the username and new password and let them try again."
    },
    "related": [
     "remove_driver",
@@ -1762,7 +1762,7 @@
    },
    "a": {
     "es": "Jefe: en «Vehículos» → el coche → «Asignar conductores» (o desde la ficha del conductor → «Asignar vehículos»).\n\nConductor: si tienes más de un coche asignado, cámbialo en Ajustes → «Cambiar vehículo activo». Si sale «No tienes vehículos asignados», pídele a tu jefe que te asigne uno.",
-    "ca": "Cap: a «Vehicles» → el cotxe → «Assignar conductors» (o des de la fitxa del conductor → «Assignar vehicles»).\n\nConductor: si tens més d'un cotxe assignat, canvia'l a Ajustos → «Canviar vehicle actiu». Si surt «No tens vehicles assignats», demana al teu cap que te n'assigni un.",
+    "ca": "Cap: a «Vehicles» → el cotxe → «Assignar conductors» (o des de la fitxa del conductor → «Assignar vehicles»).\n\nConductor: si tens més d'un cotxe assignat, canvia'l a Configuració → «Canviar vehicle actiu». Si surt «No tens vehicles assignats», demana al teu cap que te n'assigni un.",
     "en": "Boss: “Vehicles” → the car → “Assign drivers” (or from the driver's page → “Assign vehicles”).\n\nDriver: if you have more than one car assigned, switch in Settings → “Change active vehicle”. If you see “No vehicles assigned”, ask your boss to assign one."
    },
    "tutorial": "https://www.taxicount.com/tutorials/?t=cotxe"
@@ -1831,7 +1831,7 @@
    },
    "a": {
     "es": "Ajustes → «Localizar vehículo» → «Ver en el mapa». La ubicación solo se comparte mientras el conductor tiene la app abierta en primer plano, y no se guarda historial. Si sale «Ningún conductor ha compartido su ubicación todavía», es que nadie la tiene abierta ahora.",
-    "ca": "Ajustos → «Localitzar vehicle» → «Veure al mapa». La ubicació només es comparteix mentre el conductor té l'app oberta en primer pla, i no es desa historial. Si surt que cap conductor ha compartit la ubicació, és que ningú la té oberta ara.",
+    "ca": "Configuració → «Localitzar vehicle» → «Veure al mapa». La ubicació només es comparteix mentre el conductor té l'app oberta en primer pla, i no es desa historial. Si surt que cap conductor ha compartit la ubicació, és que ningú la té oberta ara.",
     "en": "Settings → “Locate vehicle” → “View on map”. Location is only shared while the driver has the app open in the foreground, and no history is kept. If it says no driver has shared their location, nobody has it open right now."
    }
   },
@@ -2017,7 +2017,7 @@
    },
    "a": {
     "es": "Tienes 15 días de prueba gratis con todo incluido y sin límite de conductores. En la app verás «Prueba gratis: te quedan X días». Cuando acaba, la app se bloquea hasta que contrates un plan en Ajustes → «Suscripción». No se pierde ningún dato.",
-    "ca": "Tens 15 dies de prova gratis amb tot inclòs i sense límit de conductors. A l'app veuràs els dies que et queden. Quan s'acaba, l'app es bloqueja fins que contractis un pla a Ajustos → «Subscripció». No es perd cap dada.",
+    "ca": "Tens 15 dies de prova gratis amb tot inclòs i sense límit de conductors. A l'app veuràs els dies que et queden. Quan s'acaba, l'app es bloqueja fins que contractis un pla a Configuració → «Subscripció». No es perd cap dada.",
     "en": "You get a 15-day free trial with everything included and unlimited drivers. The app shows how many days are left. When it ends, the app locks until you choose a plan in Settings → “Subscription”. No data is lost."
    },
    "related": [
@@ -2120,7 +2120,7 @@
    },
    "a": {
     "es": "Ajustes → «Suscripción». Elige «Mensual» o «Anual» y pulsa «Suscribirme»: se abre la página de pago segura (Stripe). Para pasar de mensual a anual, usa «Cambiar de plan».",
-    "ca": "Ajustos → «Subscripció». Tria «Mensual» o «Anual» i prem «Subscriure'm»: s'obre la pàgina de pagament segura (Stripe). Per passar de mensual a anual, fes servir «Canviar de pla».",
+    "ca": "Configuració → «Subscripció». Tria «Mensual» o «Anual» i prem «Subscriure'm»: s'obre la pàgina de pagament segura (Stripe). Per passar de mensual a anual, fes servir «Canviar de pla».",
     "en": "Settings → “Subscription”. Choose “Monthly” or “Yearly” and tap “Subscribe”: the secure payment page (Stripe) opens. To switch from monthly to yearly, use “Change plan”."
    },
    "related": [
@@ -2287,7 +2287,7 @@
    },
    "a": {
     "es": "Los retos son metas por km y días de uso de la app. Cada reto conseguido = 1 mes gratis del asiento de ese conductor. Los revisa la administración: por eso pueden salir como «Pendiente de aprobación» o, si los km no cuadran, «Rechazado».\n\nConductor: Ajustes → «Mis retos». Jefe: Ajustes → «Retos».",
-    "ca": "Els reptes són metes per km i dies d'ús de l'app. Cada repte aconseguit = 1 mes gratis del seient d'aquell conductor. Els revisa l'administració: per això poden sortir com a «Pendent d'aprovació» o, si els km no quadren, «Rebutjat».\n\nConductor: Ajustos → «Els meus reptes». Cap: Ajustos → «Reptes».",
+    "ca": "Els reptes són metes per km i dies d'ús de l'app. Cada repte aconseguit = 1 mes gratis del seient d'aquell conductor. Els revisa l'administració: per això poden sortir com a «Pendent d'aprovació» o, si els km no quadren, «Rebutjat».\n\nConductor: Configuració → «Els meus reptes». Cap: Configuració → «Reptes».",
     "en": "Challenges are goals based on km and days using the app. Each completed challenge = 1 free month for that driver's seat. Admin reviews them, so they may show as “Pending approval” or, if the km don't add up, “Rejected”.\n\nDriver: Settings → “My challenges”. Boss: Settings → “Challenges”."
    },
    "related": [
@@ -2319,7 +2319,7 @@
    },
    "a": {
     "es": "En Ajustes → «Invita y gana» tienes tu código para «Copiar» o «Compartir» con otros taxistas o empresas. Cuando la empresa invitada empieza a pagar, consigues días gratis para toda tu flota según los hitos. En el historial ves cada invitación: Validado, Pendiente, Revertido o Rechazado.",
-    "ca": "A Ajustos → «Convida i guanya» tens el teu codi per «Copiar» o «Compartir» amb altres taxistes o empreses. Quan l'empresa convidada comença a pagar, aconsegueixes dies gratis per a tota la flota segons les fites. A l'historial veus cada invitació: Validat, Pendent, Revertit o Rebutjat.",
+    "ca": "A Configuració → «Convida i guanya» tens el teu codi per «Copiar» o «Compartir» amb altres taxistes o empreses. Quan l'empresa convidada comença a pagar, aconsegueixes dies gratis per a tota la flota segons les fites. A l'historial veus cada invitació: Validat, Pendent, Revertit o Rebutjat.",
     "en": "In Settings → “Invite and earn” you have your code to “Copy” or “Share” with other drivers or companies. When the invited company starts paying, you earn free days for your whole fleet based on milestones. The history shows each invite: Validated, Pending, Reverted or Rejected."
    }
   },
@@ -2346,7 +2346,7 @@
    },
    "a": {
     "es": "Conductor: Ajustes → «Mensajes al jefe» abre un chat directo con tu jefe.\nJefe: la pestaña «Mensajes» tiene un chat con cada conductor.\n\nEste chat es solo entre vosotros; para problemas de la app, usa el soporte (o pídeme crear un ticket).",
-    "ca": "Conductor: Ajustos → «Missatges al cap» obre un xat directe amb el teu cap.\nCap: la pestanya «Missatges» té un xat amb cada conductor.\n\nAquest xat és només entre vosaltres; per a problemes de l'app, fes servir el suport (o demana'm crear un tiquet).",
+    "ca": "Conductor: Configuració → «Missatges al cap» obre un xat directe amb el teu cap.\nCap: la pestanya «Missatges» té un xat amb cada conductor.\n\nAquest xat és només entre vosaltres; per a problemes de l'app, fes servir el suport (o demana'm crear un tiquet).",
     "en": "Driver: Settings → “Messages to boss” opens a direct chat with your boss.\nBoss: the “Messages” tab has a chat with each driver.\n\nThis chat is just between you; for app problems use support (or ask me to create a ticket)."
    },
    "tutorial": "https://www.taxicount.com/tutorials/?t=agenda"
@@ -2386,7 +2386,7 @@
    },
    "a": {
     "es": "En Ajustes, la campana de arriba indica si las notificaciones están activas. Si está tachada, pulsa «Abrir ajustes» y permite las notificaciones de TaxiCount en el móvil. Sin ellas no te enterarás de los mensajes del jefe ni de las respuestas de soporte. Si ya las tienes activas y aun así no te suenan, pulsa «Probar aviso»: te mandamos uno de prueba al momento y, si este móvil no ha quedado apuntado a tu cuenta, te decimos qué hacer.",
-    "ca": "A Ajustos, la campana de dalt indica si les notificacions estan actives. Si està ratllada, prem «Obrir ajustos» i permet les notificacions de TaxiCount al mòbil. Sense elles no t'assabentaràs dels missatges del cap ni de les respostes de suport. Si ja les tens actives i tot i així no et sonen, prem «Provar avís»: t'enviem un avís de prova al moment i, si aquest mòbil no ha quedat apuntat al teu compte, et diem què has de fer.",
+    "ca": "A Configuració, la campana de dalt indica si les notificacions estan actives. Si està ratllada, prem «Obrir ajustos» i permet les notificacions de TaxiCount al mòbil. Sense elles no t'assabentaràs dels missatges del cap ni de les respostes de suport. Si ja les tens actives i tot i així no et sonen, prem «Provar avís»: t'enviem un avís de prova al moment i, si aquest mòbil no ha quedat apuntat al teu compte, et diem què has de fer.",
     "en": "In Settings, the bell at the top shows whether notifications are on. If it's crossed out, tap “Open settings” and allow TaxiCount notifications on your phone. Without them you'll miss messages from your boss and support replies. If they're already on and you still don't hear them, tap “Test notification”: we'll send you a test one right away and, if this phone isn't linked to your account, tell you what to do."
    },
    "action": "push_test"
@@ -2414,7 +2414,7 @@
    },
    "a": {
     "es": "Ajustes → «Idioma». Hay español, catalán, inglés, francés, italiano, alemán, portugués y euskera.",
-    "ca": "Ajustos → «Idioma». Hi ha castellà, català, anglès, francès, italià, alemany, portuguès i basc.",
+    "ca": "Configuració → «Idioma». Hi ha castellà, català, anglès, francès, italià, alemany, portuguès i basc.",
     "en": "Settings → “Language”. Spanish, Catalan, English, French, Italian, German, Portuguese and Basque are available."
    }
   },
@@ -2442,7 +2442,7 @@
    },
    "a": {
     "es": "En Ajustes, arriba, toca el lápiz para cambiar tu nombre o la foto (galería o cámara). El jefe puede editar también el nombre de la empresa. El nº de licencia lo pone el jefe; el conductor lo ve pero no lo edita.",
-    "ca": "A Ajustos, a dalt, toca el llapis per canviar el teu nom o la foto (galeria o càmera). El cap també pot editar el nom de l'empresa. El núm. de llicència el posa el cap; el conductor el veu però no l'edita.",
+    "ca": "A Configuració, a dalt, toca el llapis per canviar el teu nom o la foto (galeria o càmera). El cap també pot editar el nom de l'empresa. El núm. de llicència el posa el cap; el conductor el veu però no l'edita.",
     "en": "At the top of Settings, tap the pencil to change your name or photo (gallery or camera). The boss can also edit the company name. The licence number is set by the boss; drivers see it but can't edit it."
    }
   },
@@ -2470,7 +2470,7 @@
    },
    "a": {
     "es": "Si eres jefe y también conduces, activa Ajustes → «Soy también chófer» y reinicia la app. Arriba tendrás un conmutador «Empresa» / «Chófer» para pasar de gestionar la flota a apuntar tus carreras. Si empiezas de cero solo, elige «Soy mi propia empresa» al registrarte.",
-    "ca": "Si ets cap i també condueixes, activa Ajustos → «També soc xofer» i reinicia l'app. A dalt tindràs un commutador «Empresa» / «Xofer» per passar de gestionar la flota a apuntar les teves carreres. Si comences de zero sol, tria «Soc la meva pròpia empresa» en registrar-te.",
+    "ca": "Si ets cap i també condueixes, activa Configuració → «També soc xofer» i reinicia l'app. A dalt tindràs un commutador «Empresa» / «Xofer» per passar de gestionar la flota a apuntar les teves carreres. Si comences de zero sol, tria «Soc la meva pròpia empresa» en registrar-te.",
     "en": "If you're the boss and also drive, turn on Settings → “I'm also a driver” and restart the app. You'll get a “Company” / “Driver” switch at the top. If you're starting alone, choose “I'm my own company” when signing up."
    },
    "tutorial": "https://www.taxicount.com/tutorials/?t=compte"
@@ -2561,7 +2561,7 @@
    },
    "a": {
     "es": "Ajustes → «Eliminar mi cuenta» (abajo del todo), con doble confirmación. La cuenta queda inutilizable. Los datos fiscales de las carreras se conservan 5 años por obligación legal y después se eliminan.\n\nPara cerrar la empresa entera (jefe): «Suscripción» → «Dar de baja la empresa», escribiendo el nombre para confirmar. Cierra el acceso a todos.",
-    "ca": "Ajustos → «Eliminar el meu compte» (a baix de tot), amb doble confirmació. El compte queda inutilitzable. Les dades fiscals de les carreres es conserven 5 anys per obligació legal i després s'eliminen.\n\nPer tancar tota l'empresa (cap): «Subscripció» → «Donar de baixa l'empresa», escrivint el nom per confirmar. Tanca l'accés a tothom.",
+    "ca": "Configuració → «Eliminar el meu compte» (a baix de tot), amb doble confirmació. El compte queda inutilitzable. Les dades fiscals de les carreres es conserven 5 anys per obligació legal i després s'eliminen.\n\nPer tancar tota l'empresa (cap): «Subscripció» → «Donar de baixa l'empresa», escrivint el nom per confirmar. Tanca l'accés a tothom.",
     "en": "Settings → “Delete my account” (at the bottom), with double confirmation. The account becomes unusable. Ride tax data is kept for 5 years by law and then deleted.\n\nTo close the whole company (boss): “Subscription” → “Close the company”, typing the name to confirm. It closes access for everyone."
    }
   },
@@ -2590,7 +2590,7 @@
    },
    "a": {
     "es": "En Ajustes → «Novedades» tienes las mejoras de cada versión. La app se actualiza desde Google Play; si algo raro pasa, prueba primero a actualizarla.",
-    "ca": "A Ajustos → «Novetats» tens les millores de cada versió. L'app s'actualitza des de Google Play; si passa alguna cosa estranya, prova primer d'actualitzar-la.",
+    "ca": "A Configuració → «Novetats» tens les millores de cada versió. L'app s'actualitza des de Google Play; si passa alguna cosa estranya, prova primer d'actualitzar-la.",
     "en": "Settings → “What's new” lists the improvements in each version. The app updates from Google Play; if something odd happens, try updating it first."
    }
   },
@@ -2674,7 +2674,7 @@
    },
    "a": {
     "es": "¡Sí! Tienes tutoriales paso a paso, para el móvil y para el ordenador: crear la cuenta, apuntar carreras y gastos, la jornada, la agenda, añadir coches y conductores, y el panel con los informes. Pulsa «Ver tutorial».",
-    "ca": "Sí! Tens tutorials pas a pas, per al mòbil i per a l'ordinador: crear el compte, apuntar curses i despeses, la jornada, l'agenda, afegir cotxes i conductors, i el tauler amb els informes. Prem «Veure tutorial».",
+    "ca": "Sí! Tens tutorials pas a pas, per al mòbil i per a l'ordinador: crear el compte, apuntar carreres i despeses, la jornada, l'agenda, afegir cotxes i conductors, i el tauler amb els informes. Prem «Veure tutorial».",
     "en": "Yes! There are step-by-step tutorials for phone and computer: creating your account, logging rides and expenses, the working day, the agenda, adding cars and drivers, and the dashboard with reports. Tap “Watch tutorial”."
    },
    "tutorial": "https://www.taxicount.com/tutorials/"
@@ -2705,7 +2705,7 @@
    },
    "a": {
     "es": "Tus tickets están en Ajustes → «Informar de un error». Ahí ves cada conversación con soporte y sus respuestas; cuando te contesten, verás un aviso en ese menú.",
-    "ca": "Els teus tiquets són a Ajustos → «Informar d'un error». Allà veus cada conversa amb suport i les respostes; quan et contestin, veuràs un avís en aquest menú.",
+    "ca": "Els teus tiquets són a Configuració → «Informar d'un error». Allà veus cada conversa amb suport i les respostes; quan et contestin, veuràs un avís en aquest menú.",
     "en": "Your tickets are in Settings → “Report an error”. There you'll see each conversation with support and its replies; when they answer, you'll see a badge on that menu."
    }
   }
