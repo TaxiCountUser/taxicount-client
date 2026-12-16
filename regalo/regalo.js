@@ -5,6 +5,7 @@ const TEXT = {
   es: {
     title: 'Regala TaxiCount · Un año de la app para un taxista',
     h1: 'Regala un año de TaxiCount', lead: 'La app que le lleva las cuentas al taxista de tu familia. {price}, un solo pago.',
+    xmas: 'Te llega al correo al momento: a tiempo para Navidad y para Reyes.',
     to: '¿Para quién es?', to_ph: 'Papá', to_help: 'El nombre que saldrá en la tarjeta. Si lo dejas en blanco, lo escribes a mano.',
     from: '¿De parte de quién?', from_ph: 'Laia y Marc', email: 'Tu correo', email_help: 'Aquí te mandamos la tarjeta.',
     pay: 'Comprar por {price}', paying: 'Abriendo el pago…', pay_note: 'Pagas con tarjeta en la página segura de Stripe. No hace falta tener cuenta.',
@@ -38,6 +39,7 @@ const TEXT = {
   ca: {
     title: 'Regala TaxiCount · Un any de l’app per a un taxista',
     h1: 'Regala un any de TaxiCount', lead: 'L’app que li porta els comptes al taxista de casa. {price}, un sol pagament.',
+    xmas: 'T’arriba al correu al moment: a temps per Nadal i per Reis.',
     to: 'Per a qui és?', to_ph: 'Papa', to_help: 'El nom que sortirà a la targeta. Si el deixes en blanc, l’escrius a mà.',
     from: 'De part de qui?', from_ph: 'Laia i Marc', email: 'El teu correu', email_help: 'Aquí t’enviem la targeta.',
     pay: 'Comprar per {price}', paying: 'Obrint el pagament…', pay_note: 'Pagues amb targeta a la pàgina segura de Stripe. No cal tenir compte.',

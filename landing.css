@@ -6,6 +6,8 @@
   --crema-70: rgba(254, 247, 236, 0.72);
   --crema-88: rgba(254, 247, 236, 0.88); /* text de paràgraf: el vídeo és de dia i el 72 % no arribava a 4,5:1 sobre el cel */
   --ambre: #FFC107;
+  --roig: #A3241C;
+  --barra: 44px; /* alçada de la barra de la targeta regal */
   --ambre-20: rgba(255, 193, 7, 0.2);
   --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --text: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
@@ -36,7 +38,7 @@ a { color: inherit; }
 
 /* Capçalera */
 .top {
-  position: fixed; inset: 0 0 auto 0; z-index: 3;
+  position: fixed; inset: var(--barra) 0 auto 0; z-index: 3;
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px var(--gutter);
   pointer-events: none;
@@ -81,7 +83,7 @@ a { color: inherit; }
 main { position: relative; z-index: 1; }
 .stop { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: 20vh var(--gutter) 20vh calc(var(--gutter) + 64px); }
 .stop .copy { max-width: 36rem; }
-.stop:nth-child(even) .copy { margin-left: auto; }
+.stop.alt .copy { margin-left: auto; }
 .stop.end .copy { margin-inline: auto; text-align: center; }
 
 h1, h2 {
@@ -137,7 +139,7 @@ footer a { text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .route { display: none; }
   .stop { padding: 18vh var(--gutter) 16vh; }
-  .stop:nth-child(even) .copy { margin-left: 0; }
+  .stop.alt .copy { margin-left: 0; }
   .brand img { height: 30px; }
   .btn { width: 100%; }
   .top .btn-enter { width: auto; min-height: 34px; padding: 0 12px; }
@@ -152,9 +154,9 @@ footer a { text-underline-offset: 3px; }
 
 /* ---------- Contingut de les parades ---------- */
 .stop.with-phone, .stop.with-report, .stop.with-meter { display: grid; grid-template-columns: minmax(0, 34rem) auto; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 110px); } /* centrat amb un espai fix: amb space-between el mòbil quedava a l'altra punta del text a pantalles amples */
-.stop:nth-child(even).with-phone { grid-template-columns: auto minmax(0, 36rem); }
-.stop:nth-child(even).with-phone .copy { order: 2; margin-left: 0; }
-.stop:nth-child(even).with-phone .phone { order: 1; }
+.stop.alt.with-phone { grid-template-columns: auto minmax(0, 36rem); }
+.stop.alt.with-phone .copy { order: 2; margin-left: 0; }
+.stop.alt.with-phone .phone { order: 1; }
 
 /* Mòbil amb captura real */
 .phone { margin: 0; width: min(clamp(240px, 27vw, 380px), 33vh); /* 33vh: amb la proporció 639/1420 fa ~73vh d'alt, cap dins la finestra a escriptori */ aspect-ratio: 639 / 1420; border-radius: 30px; padding: 7px; background: #0b0a09; box-shadow: 0 30px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(254,247,236,.12), inset 0 0 0 1px rgba(254,247,236,.06); position: relative; backface-visibility: hidden; }
@@ -209,14 +211,95 @@ footer a { text-underline-offset: 3px; }
 .end .copy > p { margin-inline: auto; margin-bottom: 1.2em; }
 
 @media (max-width: 760px) {
-  .stop.with-phone, .stop.with-report, .stop.with-meter, .stop:nth-child(even).with-phone { grid-template-columns: 1fr; justify-items: start; gap: 28px; }
-  .stop:nth-child(even).with-phone .copy { order: 1; } .stop:nth-child(even).with-phone .phone { order: 2; }
+  .stop.with-phone, .stop.with-report, .stop.with-meter, .stop.alt.with-phone { grid-template-columns: 1fr; justify-items: start; gap: 28px; }
+  .stop.alt.with-phone .copy { order: 1; } .stop.alt.with-phone .phone { order: 2; }
   .phone { width: min(78vw, 320px); margin-inline: auto; } .js .phone { transform: translateY(16px); } .js .stop.is-in .phone { transform: none; }
-  .stop.with-phone, .stop:nth-child(even).with-phone { justify-items: stretch; }
+  .stop.with-phone, .stop.alt.with-phone { justify-items: stretch; }
   .meter { width: min(100%, 340px); }
   .paper { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .phone, .js .paper, .js .meter { transition: none; opacity: 1; transform: none; }
   .meter-led { animation: none !important; }
+}
+
+/* ---------- Targeta regal (tot l'any) ---------- */
+.gift-bar { position: fixed; inset: 0 0 auto 0; z-index: 4; height: var(--barra); display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 var(--gutter); background: var(--roig); color: var(--crema); text-decoration: none; font: 700 1rem/1.15 var(--text); }
+.gift-bar b { flex: none; background: var(--crema); color: var(--roig); border-radius: 999px; padding: 8px 14px; font-size: .92rem; line-height: 1; transition: background .18s; }
+.gift-bar:hover b { background: var(--ambre); color: var(--negre); }
+.gift-bar:focus-visible { outline-offset: -4px; }
+.gb-short { display: none; }
+.btn-gift { background: var(--roig); color: var(--crema); box-shadow: 0 10px 22px -12px rgba(0,0,0,.7); }
+.btn-gift:hover { background: #b92c22; transform: translateY(-2px); }
+.no-gift { --barra: 0px; }
+.no-gift [data-gift] { display: none; }
+
+/* La targeta, penjada a la portada (escriptori ample) */
+.penjoll { display: none; text-decoration: none; }
+@media (min-width: 1280px) {
+  .hero .cta .btn-gift { display: none; } /* aquí ja hi ha la targeta penjada */
+  .penjoll { position: absolute; top: 0; right: clamp(40px, 8vw, 150px); width: clamp(330px, 28vw, 430px); padding-top: calc(var(--barra) + 25vh); display: grid; gap: 18px; justify-items: center; transform-origin: 50% 0; animation: penjoll 7s ease-in-out infinite; }
+  .penjoll::before, .penjoll::after { content: ""; position: absolute; top: 0; height: calc(var(--barra) + 25vh + 4px); width: 2px; background: var(--crema-70); }
+  .penjoll::before { left: 16%; } .penjoll::after { right: 16%; }
+}
+@keyframes penjoll { 0%, 100% { transform: rotate(-.9deg); } 50% { transform: rotate(.9deg); } }
+.penjoll:hover .btn-gift { background: #b92c22; }
+.gcard { position: relative; container-type: inline-size; display: block; width: 100%; aspect-ratio: 85 / 54; border-radius: 14px; background: var(--ambre); color: var(--negre); overflow: hidden; box-shadow: 0 24px 50px -22px rgba(0,0,0,.85); }
+.gcard > * { position: absolute; }
+.gcard .logo { left: 7%; top: 11%; height: 12.5%; width: auto; }
+.gcard .gift { right: 6%; top: 8%; width: 18%; }
+.gcard .big { left: 7%; top: 39%; font: 800 11.5cqw/1.1 var(--display); letter-spacing: -.03em; white-space: nowrap; }
+.gcard .big em { font-style: normal; background: var(--negre); color: var(--ambre); border-radius: .14em; padding: 0 .14em; }
+.gcard .sub { left: 7%; top: 65%; font: 700 5cqw/1.2 var(--text); }
+.gcard .check { left: 0; right: 0; bottom: 0; height: 7.4%; background: conic-gradient(var(--negre) 25%, transparent 0 50%, var(--negre) 0 75%, transparent 0) 0 0 / 4.7cqw 4.7cqw; }
+
+/* Parada del regal */
+.stop.with-gift { grid-template-columns: minmax(0, 36rem) auto; justify-content: center; gap: clamp(32px, 6vw, 110px); }
+.gift-steps { counter-reset: pas; }
+.gift-steps li { counter-increment: pas; display: flex; gap: 14px; }
+.gift-steps li::before { content: counter(pas); color: var(--ambre); font-weight: 700; }
+.gift-img { margin: 0; width: min(clamp(260px, 30vw, 400px), 56vh); }
+.gift-img img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.9); }
+.gift-img figcaption { margin-top: 12px; font-size: .95rem; color: var(--crema-88); text-align: center; }
+.js .gift-img { transform: translateY(24px); opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
+.js .stop.is-in .gift-img { opacity: 1; transform: none; }
+
+/* ---------- Nadal (html.nadal: de l'1 de desembre al 6 de gener) ---------- */
+.llums, #neu { display: none; pointer-events: none; }
+.nadal #neu { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.nadal .llums { display: block; position: fixed; z-index: 4; top: var(--barra); left: 0; right: 0; height: 44px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44' viewBox='0 0 240 44'><path d='M0 0Q120 48 240 0' fill='none' stroke='%23FEF7EC' stroke-opacity='.5' stroke-width='1.5'/></svg>") 50% 0 / 240px 44px repeat-x; }
+.nadal .llums::before, .nadal .llums::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44' viewBox='0 0 240 44'><g transform='translate(30 15)'><rect x='-2.5' y='-3' width='5' height='5' rx='1' fill='%231E1B16'/><path d='M0 1.5c4 1.5 5 5 4 8-.8 2.600-2.600 4-4 5-1.400-1-3.200-2.400-4-5-1-3 0-6.500 4-8z' fill='%23FFC107'/></g><g transform='translate(150 25)'><rect x='-2.5' y='-3' width='5' height='5' rx='1' fill='%231E1B16'/><path d='M0 1.5c4 1.5 5 5 4 8-.8 2.600-2.600 4-4 5-1.400-1-3.200-2.400-4-5-1-3 0-6.500 4-8z' fill='%233E9B5C'/></g></svg>") 50% 0 / 240px 44px repeat-x; animation: llums 3.2s ease-in-out infinite; }
+.nadal .llums::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44' viewBox='0 0 240 44'><g transform='translate(90 25)'><rect x='-2.5' y='-3' width='5' height='5' rx='1' fill='%231E1B16'/><path d='M0 1.5c4 1.5 5 5 4 8-.8 2.600-2.600 4-4 5-1.400-1-3.200-2.400-4-5-1-3 0-6.500 4-8z' fill='%23E5483B'/></g><g transform='translate(210 15)'><rect x='-2.5' y='-3' width='5' height='5' rx='1' fill='%231E1B16'/><path d='M0 1.5c4 1.5 5 5 4 8-.8 2.600-2.600 4-4 5-1.400-1-3.200-2.400-4-5-1-3 0-6.500 4-8z' fill='%23FEF7EC'/></g></svg>"); animation-delay: -1.6s; }
+@keyframes llums { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+.nadal .top { padding-top: 46px; }
+
+@media (max-width: 760px) {
+  .gift-bar { gap: 10px; justify-content: space-between; font-size: .95rem; padding: 0 16px; }
+  .gift-bar b { padding: 8px 12px; }
+  .stop.with-gift { padding-top: max(18vh, 150px); }
+  .gb-long { display: none; } .gb-short { display: inline; }
+  .stop.with-gift { grid-template-columns: 1fr; gap: 32px; }
+  .gift-img { width: min(78vw, 320px); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .penjoll, .nadal .llums::before, .nadal .llums::after { animation: none; }
+  .js .gift-img { transition: none; opacity: 1; transform: none; }
+}
+
+/* Pantalles molt estretes (≤ 360 px): que hi càpiguen la marca, «Entrar» i l'idioma, i la barra en una línia. */
+@media (max-width: 360px) {
+  .top { padding-inline: 12px; }
+  .brand img { height: 25px; }
+  .top-right { gap: 6px; }
+  .top .btn-enter { padding: 0 10px; }
+  .lang button { padding: 8px 9px; }
+  .gift-bar { font-size: .82rem; padding: 0 12px; gap: 8px; }
+  .gift-bar b { font-size: .82rem; padding: 8px 10px; }
+}
+/* Finestres baixes: la parada del regal ha de cabre sencera, amb el botó de compra. */
+.with-gift h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+@media (min-width: 761px) and (max-height: 720px) {
+  .stop.with-gift { padding-block: 140px 40px; }
+  .with-gift h2 { font-size: 2.3rem; margin-bottom: .4em; }
+  .with-gift .facts { margin-top: 1em; }
 }

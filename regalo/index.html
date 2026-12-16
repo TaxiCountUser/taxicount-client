@@ -10,9 +10,11 @@
 <meta name="theme-color" content="#FEF7EC">
 <link rel="icon" href="../assets/brand/isotip.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="regalo.css">
+<link rel="stylesheet" href="regalo.css?v=2">
+<script>/* Guarniment de Nadal: de l'1 de desembre al 6 de gener, sol. ?nadal=1 / ?nadal=0 per provar-ho. */(function(){var d=new Date(),m=d.getMonth(),f=new URLSearchParams(location.search).get('nadal');if(f?f==='1':(m===11||(m===0&&d.getDate()<7)))document.documentElement.classList.add('nadal')})()</script>
 </head>
 <body>
+<div class="llums" aria-hidden="true"></div>
 <header class="wrap top">
   <a href="../" aria-label="TaxiCount"><img src="marca.png" alt="TaxiCount"></a>
   <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="es">ES</button></div>
@@ -24,6 +26,7 @@
       <div>
         <h1 data-t="h1"></h1>
         <p class="lead" data-t="lead"></p>
+        <p class="xmas" data-t="xmas"></p>
         <form id="form" novalidate>
           <label><span data-t="to"></span><input name="to" autocomplete="off" data-ph="to_ph"><small data-t="to_help"></small></label>
           <label><span data-t="from"></span><input name="from" autocomplete="off" data-ph="from_ph"></label>
@@ -94,6 +97,6 @@
   <a data-privacy href="https://taxicount-backend.onrender.com/privacy" data-t="privacy"></a>
   <a href="../canjear/" data-t="have_card"></a>
 </div></footer>
-<script type="module" src="regalo.js"></script>
+<script type="module" src="regalo.js?v=2"></script>
 </body>
 </html>

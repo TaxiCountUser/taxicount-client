@@ -10,10 +10,11 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ?q=high / ?q=low força la qualitat (per provar el mode escriptori en finestres petites i a l'inrevés).
 const forcedQ = new URLSearchParams(location.search).get('q');
 const mobile = forcedQ ? forcedQ === 'low' : (window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches);
-const sections = [...document.querySelectorAll('.stop')];
-const navItems = [...document.querySelectorAll('.route li')];
+let sections = [...document.querySelectorAll('.stop')];
+let navItems = [...document.querySelectorAll('.route li')];
+const nadal = document.documentElement.classList.contains('nadal'); // el posa l'script d'index.html segons la data
 const routeFill = document.getElementById('route-fill');
-const N_STOPS = sections.length; // una secció per parada
+let N_STOPS = sections.length; // una secció per parada
 
 // ---------- Idioma (ca per defecte, es a un toc) ----------
 const I18N = {
@@ -48,7 +49,15 @@ const I18N = {
     alt_jornada: 'Pantalla de TaxiCount amb el resum de la jornada',
     alt_flota: 'Panell del titular amb els cotxes i les carreres de la flota',
     meter_aria: '15 dies gratis; 3 € per conductor al mes o 30 € l\'any; amb el codi TAXICOUNT50, 15 € el primer any',
-    foot_privacy: 'Política de privacitat', gift_cta: 'Regala-la a un taxista',
+    foot_privacy: 'Política de privacitat', gift_buy: 'Comprar la targeta regal · 15 €', gift_have: 'Ja tinc una targeta', nav_gift: 'El regal',
+    gb_long: 'Regala TaxiCount a un familiar o amic taxista: un any, 15 €', gb_long_nadal: 'Aquest Nadal, regala TaxiCount a un familiar o amic taxista: un any, 15 €',
+    gb_short: 'Regala un any a un taxista · 15 €', gb_buy: 'Comprar',
+    gc_big: 'Val per', gc_year: 'un any', gc_sub: 'de l\'app per portar el teu taxi',
+    g_h: 'Tens un taxista a la família?', g_h_nadal: 'Un taxista a la família? Ja tens regal.',
+    g_p: 'Regala un any sencer de TaxiCount al teu familiar o amic taxista. Són 15 €, un sol pagament.',
+    g_1: 'La compres aquí, sense crear cap compte.', g_2: 'T\'arriba al correu al moment, amb el codi.',
+    g_3: 'L\'envies per WhatsApp o la dones impresa.', g_3_nadal: 'L\'envies per WhatsApp o la dones impresa, per Nadal o per Reis.',
+    g_alt: 'Targeta regal de TaxiCount amb els noms i el codi', g_cap: 'Així l\'envies per WhatsApp. El codi és d\'exemple.',
     social_aria: 'TaxiCount a les xarxes socials', social_ig: 'TaxiCount a Instagram', social_tt: 'TaxiCount a TikTok', social_yt: 'TaxiCount a YouTube', social_fb: 'TaxiCount a Facebook',
     title: 'TaxiCount — Parla i apunta la carrera',
     desc: 'Dicta el teu servei i TaxiCount l\'apunta. L\'app dels taxistes: registre per veu, jornada, flota i informes per a la gestoria. 15 dies gratis.', route_aria: 'Recorregut',
@@ -84,7 +93,15 @@ const I18N = {
     alt_jornada: 'Pantalla de TaxiCount con el resumen de la jornada',
     alt_flota: 'Panel del titular con los coches y las carreras de la flota',
     meter_aria: '15 días gratis; 3 € por conductor al mes o 30 € al año; con el código TAXICOUNT50, 15 € el primer año',
-    foot_privacy: 'Política de privacidad', gift_cta: 'Regálala a un taxista',
+    foot_privacy: 'Política de privacidad', gift_buy: 'Comprar la tarjeta regalo · 15 €', gift_have: 'Ya tengo una tarjeta', nav_gift: 'El regalo',
+    gb_long: 'Regala TaxiCount a un familiar o amigo taxista: un año, 15 €', gb_long_nadal: 'Esta Navidad, regala TaxiCount a un familiar o amigo taxista: un año, 15 €',
+    gb_short: 'Regala un año a un taxista · 15 €', gb_buy: 'Comprar',
+    gc_big: 'Vale por', gc_year: 'un año', gc_sub: 'de la app para llevar tu taxi',
+    g_h: '¿Tienes un taxista en la familia?', g_h_nadal: '¿Un taxista en la familia? Ya tienes regalo.',
+    g_p: 'Regala un año entero de TaxiCount a tu familiar o amigo taxista. Son 15 €, un solo pago.',
+    g_1: 'La compras aquí, sin crear ninguna cuenta.', g_2: 'Te llega al correo al momento, con el código.',
+    g_3: 'La mandas por WhatsApp o la das impresa.', g_3_nadal: 'La mandas por WhatsApp o la das impresa, por Navidad o por Reyes.',
+    g_alt: 'Tarjeta regalo de TaxiCount con los nombres y el código', g_cap: 'Así la mandas por WhatsApp. El código es de ejemplo.',
     social_aria: 'TaxiCount en redes sociales', social_ig: 'TaxiCount en Instagram', social_tt: 'TaxiCount en TikTok', social_yt: 'TaxiCount en YouTube', social_fb: 'TaxiCount en Facebook',
     title: 'TaxiCount — Habla y apunta la carrera',
     desc: 'Dicta tu servicio y TaxiCount lo apunta. La app de los taxistas: registro por voz, jornada, flota e informes para la gestoría. 15 días gratis.', route_aria: 'Recorrido',
@@ -92,7 +109,7 @@ const I18N = {
 };
 function setLang(lang) {
   const d = I18N[lang] || I18N.ca;
-  document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (d[k]) el.textContent = d[k]; });
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.dataset.i18n, v = (nadal && d[`${k}_nadal`]) || d[k]; if (v) el.textContent = v; });
   // Captures de l'app en el mateix idioma que la web (maquetes de assets/shots/mock/, ?lang=es).
   const sl = lang === 'es' ? 'es' : 'ca';
   // L'informe PDF de mostra també (generat amb buildPdf en aquell idioma): data-widths/data-w en lloc de les mides del mòbil.
@@ -115,9 +132,48 @@ let lang = 'ca';
 try { lang = localStorage.getItem('tc_lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'ca'); } catch {}
 setLang(lang);
 document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-// Enllaç a les targetes regal: només quan estan a la venda (interruptor `gift_cards` del panell).
-fetch('https://taxicount-backend.onrender.com/api/v1/gift-cards/config').then((r) => r.json())
-  .then((c) => { if (c.enabled) document.getElementById('gift-cta').hidden = false; }).catch(() => {});
+// Targetes regal: es veuen d'entrada (sense esperar el servidor) i només es treuen si el panell diu que la venda
+// està tancada (interruptor `gift_cards`). La parada surt del DOM i el recorregut es torna a comptar.
+fetch('https://taxicount-backend.onrender.com/api/v1/gift-cards/config').then((r) => r.json()).then((c) => {
+  if (c.enabled !== false) return;
+  document.documentElement.classList.add('no-gift');
+  document.querySelectorAll('.stop[data-gift], .route li[data-gift]').forEach((el) => el.remove());
+  document.querySelector('.scroll-hint')?.setAttribute('href', '#volant');
+  sections = [...document.querySelectorAll('.stop')]; navItems = [...document.querySelectorAll('.route li')]; N_STOPS = sections.length;
+  ScrollTrigger.refresh();
+}).catch(() => {});
+
+// ---------- Neu (només per Nadal): pocs flocs, per sota del text i sobre el vídeo ----------
+if (nadal && !reduced) {
+  const cv = document.getElementById('neu'), cx = cv.getContext('2d');
+  let w = 0, h = 0, flakes = [], last = 0;
+  // Floc difuminat: un punt de vora neta al costat del text semblava un signe de puntuació.
+  const floc = document.createElement('canvas'); floc.width = floc.height = 32;
+  const fx = floc.getContext('2d'), g = fx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, 'rgba(254,247,236,1)'); g.addColorStop(.35, 'rgba(254,247,236,.75)'); g.addColorStop(1, 'rgba(254,247,236,0)');
+  fx.fillStyle = g; fx.fillRect(0, 0, 32, 32);
+  const size = () => {
+    const r = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * r; cv.height = h * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.min(90, Math.round(w / (mobile ? 11 : 16)));
+    flakes = Array.from({ length: n }, () => { const z = Math.random(); return { x: Math.random() * w, y: Math.random() * h, r: 2.5 + z * 5, v: 18 + z * 34, a: .3 + z * .4, f: Math.random() * 6.3 }; });
+  };
+  size();
+  // Al mòbil la barra del navegador canvia l'alçada en fer scroll: només es refà si canvia l'amplada.
+  window.addEventListener('resize', () => { if (cv.clientWidth !== w) size(); });
+  const fall = (t) => {
+    requestAnimationFrame(fall);
+    if (t - last < 32) return; // 30 fps: el descodificador del vídeo té prioritat
+    const dt = Math.min(.1, (t - last) / 1000); last = t;
+    cx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += f.v * dt; f.x += Math.sin(t / 1600 + f.f) * 10 * dt;
+      if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+      cx.globalAlpha = f.a; cx.drawImage(floc, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+    }
+  };
+  requestAnimationFrame(fall);
+}
 
 // ---------- Fons: vídeo real controlat per l'scroll ----------
 // El vídeo (vista del conductor, gravat pel fundador a Figueres) avança amb l'scroll: p ∈ [0,1] → currentTime.
@@ -197,7 +253,7 @@ if (reduced) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      const i = Number(en.target.dataset.stop);
+      const i = sections.indexOf(en.target);
       setProgress((i + 0.999) / N_STOPS);
       en.target.classList.add('is-in');
     });
