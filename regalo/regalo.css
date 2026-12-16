@@ -1,0 +1,80 @@
+/* Tarjeta regalo: compra (/regalo/) y canje (/canjear/). Mismos colores y fuentes que la landing. */
+:root { --negre: #1E1B16; --crema: #FEF7EC; --ambre: #FFC107; --roig: #A3241C; --suau: #5F5749; --ratlla: #D9CDB8;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif; --text: "Atkinson Hyperlegible", "Segoe UI", sans-serif; --mono: "Martian Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--crema); }
+body { margin: 0; font: 400 1.0625rem/1.5 var(--text); color: var(--negre); background: var(--crema); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--negre); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+h3 { font-size: 1.2rem; letter-spacing: -.01em; line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+em { font-style: normal; background: var(--negre); color: var(--ambre); border-radius: .14em; padding: 0 .14em; }
+.wrap { width: min(1080px, 100% - 2 * clamp(16px, 5vw, 48px)); margin-inline: auto; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.top img { height: 34px; width: auto; display: block; }
+.lang { display: flex; gap: 2px; border: 1.5px solid var(--negre); border-radius: 999px; padding: 2px; }
+.lang button { font: 700 13px/1 var(--text); color: var(--negre); background: none; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--negre); color: var(--crema); }
+
+.buy { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 64px); align-items: start; padding: clamp(20px, 5vw, 56px) 0 72px; }
+.lead { font-size: 1.2rem; margin: 18px 0 30px; max-width: 32rem; }
+form { display: grid; gap: 18px; max-width: 30rem; }
+label { display: grid; gap: 6px; font-weight: 700; }
+label small { font-weight: 400; color: var(--suau); font-size: .92rem; }
+input { font: 400 1.0625rem/1.3 var(--text); color: var(--negre); background: #fff; border: 1.5px solid var(--negre); border-radius: 10px; padding: 13px 14px; width: 100%; min-height: 50px; }
+input::placeholder { color: #857c6c; }
+input.code { font: 700 1.2rem/1.3 var(--mono); text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 22px; border-radius: 12px; border: 0; cursor: pointer; text-decoration: none; text-align: center;
+  font: 700 1.05rem/1.2 var(--text); background: var(--negre); color: var(--crema); transition: background .18s; }
+.btn:hover { background: #3a342a; }
+.btn[disabled] { opacity: .55; cursor: default; }
+.btn.line { background: none; color: var(--negre); border: 1.5px solid var(--negre); }
+.btn.line:hover { background: rgba(30, 27, 22, .07); }
+.note { font-size: .95rem; color: var(--suau); }
+.msg { border: 1.5px solid var(--roig); color: var(--roig); border-radius: 10px; padding: 12px 14px; font-weight: 700; background: #fff; }
+.msg.ok { border-color: var(--negre); color: var(--negre); }
+
+/* La tarjeta, igual que la impresa: los nombres se ven mientras se escriben */
+.card { position: relative; container-type: inline-size; aspect-ratio: 85 / 54; width: 100%; max-width: 480px; margin-inline: auto; border-radius: 14px; background: var(--ambre); overflow: hidden; box-shadow: 0 18px 34px -18px rgba(30, 27, 22, .55); }
+.card > * { position: absolute; }
+.card .logo { left: 7%; top: 11%; height: 12.5%; width: auto; }
+.card .gift { right: 6%; top: 6%; width: 15.5%; }
+.card .big { left: 7%; top: 31%; font: 800 11cqw/1.1 var(--display); letter-spacing: -.03em; white-space: nowrap; }
+.card .sub { left: 7%; top: 53%; font: 700 4.1cqw/1.2 var(--text); }
+.card .who { left: 7%; right: 7%; top: 68%; display: flex; gap: 6%; font: 700 4.1cqw/1.6 var(--text); }
+.card .who div { flex: 1 1 0; min-width: 0; display: flex; gap: .3em; white-space: nowrap; }
+.card .who i { flex: 1; min-width: 0; font-style: normal; border-bottom: 1.5px solid var(--negre); overflow: hidden; text-overflow: ellipsis; }
+.card .check { left: 0; right: 0; bottom: 0; height: 7.4%; background: conic-gradient(var(--negre) 25%, transparent 0 50%, var(--negre) 0 75%, transparent 0) 0 0 / 4.7cqw 4.7cqw; }
+.side .note { text-align: center; margin-top: 18px; }
+
+.band { background: #fff; border-block: 1.5px solid var(--ratlla); padding: 56px 0; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
+.ways > div { display: flex; flex-direction: column; gap: 12px; }
+.ways .push { margin-top: auto; }
+.ways ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 1rem; }
+.faq { padding: 56px 0 72px; display: grid; gap: 22px; }
+.faq dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+.faq dt { font-weight: 700; margin-bottom: 4px; }
+.faq dd { margin: 0; color: #3b352b; }
+.steps { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+
+.done { padding: clamp(20px, 5vw, 48px) 0 44px; display: grid; gap: 20px; justify-items: start; }
+.done .lead { margin: 0; }
+.codebox { background: var(--negre); color: var(--crema); border-radius: 14px; padding: 20px 24px; display: grid; gap: 8px; width: min(100%, 32rem); }
+.codebox b { font: 700 clamp(1.15rem, 5.4vw, 1.9rem)/1.2 var(--mono); color: var(--ambre); white-space: nowrap; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+footer { border-top: 1.5px solid var(--ratlla); padding: 22px 0 34px; font-size: .95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+.redeem { max-width: 34rem; padding: clamp(24px, 7vw, 72px) 0; display: grid; gap: 20px; }
+
+@media (max-width: 820px) {
+  .buy { grid-template-columns: 1fr; }
+  .ways, .faq dl { grid-template-columns: 1fr; }
+  .ways > div + div { border-top: 1.5px solid var(--ratlla); padding-top: 28px; }
+  .ways .btn { width: 100%; }
+}

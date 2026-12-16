@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regala TaxiCount · Un año de la app para un taxista</title>
+<meta name="description" content="Una tarjeta regalo con un año de TaxiCount para el taxista de tu familia. La imprimes o la mandas por WhatsApp.">
+<!-- La dirección de vuelta lleva la llave del pedido: que no salga de aquí hacia otras webs. -->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FEF7EC">
+<link rel="icon" href="../assets/brand/isotip.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="regalo.css">
+</head>
+<body>
+<header class="wrap top">
+  <a href="../" aria-label="TaxiCount"><img src="marca.png" alt="TaxiCount"></a>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="es">ES</button></div>
+</header>
+<main>
+  <!-- Compra -->
+  <div id="view-buy" hidden>
+    <div class="wrap buy">
+      <div>
+        <h1 data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+        <form id="form" novalidate>
+          <label><span data-t="to"></span><input name="to" autocomplete="off" data-ph="to_ph"><small data-t="to_help"></small></label>
+          <label><span data-t="from"></span><input name="from" autocomplete="off" data-ph="from_ph"></label>
+          <label><span data-t="email"></span><input name="email" type="email" autocomplete="email" inputmode="email" required><small data-t="email_help"></small></label>
+          <p class="msg" id="buy-msg" role="alert" hidden></p>
+          <button class="btn" id="pay" type="submit" disabled><span data-t="pay"></span></button>
+          <p class="note" data-t="pay_note"></p>
+        </form>
+      </div>
+      <div class="side">
+        <div class="card" aria-hidden="true">
+          <img class="logo" src="marca.png" alt="">
+          <svg class="gift" viewBox="0 0 100 100"><rect x="12" y="42" width="76" height="52" rx="5" fill="#1E1B16"/><rect x="6" y="30" width="88" height="16" rx="4" fill="#1E1B16"/><rect x="44" y="30" width="12" height="64" fill="#FEF7EC"/><path d="M50 30 C36 6 18 16 30 28 Z M50 30 C64 6 82 16 70 28 Z" fill="#A3241C"/></svg>
+          <div class="big" data-h="card_big"></div><div class="sub" data-t="card_sub"></div>
+          <div class="who"><div><span data-t="card_to"></span><i id="p-to"></i></div><div><span data-t="card_from"></span><i id="p-from"></i></div></div>
+          <div class="check"></div>
+        </div>
+        <p class="note" data-t="card_note"></p>
+      </div>
+    </div>
+    <section class="band"><div class="wrap">
+      <h2 data-t="ways_h"></h2>
+      <div class="ways">
+        <div><h3 data-t="w1_h"></h3><p data-t="w1_p"></p></div>
+        <div><h3 data-t="w2_h"></h3><p data-t="w2_p"></p></div>
+        <div><h3 data-t="w3_h"></h3><p data-t="w3_p"></p></div>
+      </div>
+    </div></section>
+    <section class="wrap faq">
+      <h2 data-t="faq_h"></h2>
+      <dl>
+        <div><dt data-t="q1"></dt><dd data-t="a1"></dd></div>
+        <div><dt data-t="q2"></dt><dd data-t="a2"></dd></div>
+        <div><dt data-t="q3"></dt><dd data-t="a3"></dd></div>
+        <div><dt data-t="q4"></dt><dd data-t="a4"></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- Pedido pagado -->
+  <div id="view-order" hidden>
+    <div class="wrap done">
+      <h1 id="o-title" aria-live="polite"></h1>
+      <p class="lead" id="o-lead"></p>
+      <div class="codebox" id="o-code" hidden><span data-t="code"></span><b id="o-codetext"></b><span id="o-valid"></span></div>
+      <div class="row" id="o-actions" hidden>
+        <button class="btn line" type="button" id="copy" data-t="copy"></button>
+        <button class="btn line" type="button" id="resend" data-t="resend"></button>
+      </div>
+      <p class="msg" id="o-msg" role="status" hidden></p>
+    </div>
+    <section class="band" id="o-ways" hidden><div class="wrap">
+      <h2 data-t="give_h"></h2>
+      <div class="ways">
+        <div><h3 data-t="w1_h"></h3><ol data-l="w1_s"></ol><button class="btn push" type="button" id="share" data-t="share" hidden></button><a class="btn push" data-file="imagen" data-t="w1_b"></a></div>
+        <div><h3 data-t="w2_h"></h3><ol data-l="w2_s"></ol><a class="btn push" data-file="doblar" data-t="w2_b"></a></div>
+        <div><h3 data-t="w3_h"></h3><ol data-l="w3_s"></ol><a class="btn push" data-file="hoja" data-t="w3_b"></a></div>
+      </div>
+    </div></section>
+    <section class="wrap faq" id="o-how" hidden>
+      <h2 data-t="how_h"></h2>
+      <ol class="steps" data-l="how_s"></ol>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <a href="mailto:soporte@taxicount.com">soporte@taxicount.com</a>
+  <a data-privacy href="https://taxicount-backend.onrender.com/privacy" data-t="privacy"></a>
+  <a href="../canjear/" data-t="have_card"></a>
+</div></footer>
+<script type="module" src="regalo.js"></script>
+</body>
+</html>

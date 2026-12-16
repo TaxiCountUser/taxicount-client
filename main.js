@@ -48,7 +48,7 @@ const I18N = {
     alt_jornada: 'Pantalla de TaxiCount amb el resum de la jornada',
     alt_flota: 'Panell del titular amb els cotxes i les carreres de la flota',
     meter_aria: '15 dies gratis; 3 € per conductor al mes o 30 € l\'any; amb el codi TAXICOUNT50, 15 € el primer any',
-    foot_privacy: 'Política de privacitat',
+    foot_privacy: 'Política de privacitat', gift_cta: 'Regala-la a un taxista',
     social_aria: 'TaxiCount a les xarxes socials', social_ig: 'TaxiCount a Instagram', social_tt: 'TaxiCount a TikTok', social_yt: 'TaxiCount a YouTube', social_fb: 'TaxiCount a Facebook',
     title: 'TaxiCount — Parla i apunta la carrera',
     desc: 'Dicta el teu servei i TaxiCount l\'apunta. L\'app dels taxistes: registre per veu, jornada, flota i informes per a la gestoria. 15 dies gratis.', route_aria: 'Recorregut',
@@ -84,7 +84,7 @@ const I18N = {
     alt_jornada: 'Pantalla de TaxiCount con el resumen de la jornada',
     alt_flota: 'Panel del titular con los coches y las carreras de la flota',
     meter_aria: '15 días gratis; 3 € por conductor al mes o 30 € al año; con el código TAXICOUNT50, 15 € el primer año',
-    foot_privacy: 'Política de privacidad',
+    foot_privacy: 'Política de privacidad', gift_cta: 'Regálala a un taxista',
     social_aria: 'TaxiCount en redes sociales', social_ig: 'TaxiCount en Instagram', social_tt: 'TaxiCount en TikTok', social_yt: 'TaxiCount en YouTube', social_fb: 'TaxiCount en Facebook',
     title: 'TaxiCount — Habla y apunta la carrera',
     desc: 'Dicta tu servicio y TaxiCount lo apunta. La app de los taxistas: registro por voz, jornada, flota e informes para la gestoría. 15 días gratis.', route_aria: 'Recorrido',
@@ -115,6 +115,9 @@ let lang = 'ca';
 try { lang = localStorage.getItem('tc_lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'ca'); } catch {}
 setLang(lang);
 document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+// Enllaç a les targetes regal: només quan estan a la venda (interruptor `gift_cards` del panell).
+fetch('https://taxicount-backend.onrender.com/api/v1/gift-cards/config').then((r) => r.json())
+  .then((c) => { if (c.enabled) document.getElementById('gift-cta').hidden = false; }).catch(() => {});
 
 // ---------- Fons: vídeo real controlat per l'scroll ----------
 // El vídeo (vista del conductor, gravat pel fundador a Figueres) avança amb l'scroll: p ∈ [0,1] → currentTime.

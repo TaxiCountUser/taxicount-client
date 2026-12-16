@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canjea tu tarjeta regalo · TaxiCount</title>
+<meta name="description" content="Escribe el código de tu tarjeta regalo de TaxiCount y activa tu año.">
+<meta name="theme-color" content="#FEF7EC">
+<link rel="icon" href="../assets/brand/isotip.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../regalo/regalo.css">
+</head>
+<body>
+<header class="wrap top">
+  <a href="../" aria-label="TaxiCount"><img src="../regalo/marca.png" alt="TaxiCount"></a>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="es">ES</button></div>
+</header>
+<main class="wrap redeem">
+  <h1 data-t="h1"></h1>
+  <p data-t="lead"></p>
+  <form id="form" novalidate>
+    <label><span data-t="code"></span><input class="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20"></label>
+    <p class="msg" id="msg" role="alert" hidden></p>
+    <button class="btn" type="submit" data-t="go"></button>
+  </form>
+  <h2 data-t="next_h"></h2>
+  <ol class="steps" id="steps"></ol>
+  <p class="note" data-t="play"></p>
+</main>
+<footer><div class="wrap"><a href="mailto:soporte@taxicount.com">soporte@taxicount.com</a></div></footer>
+<script type="module">
+// Solo recoge el código: el canje lo hace la app web (/app/?canjear=CÓDIGO) con la cuenta abierta.
+const TEXT = {
+  es: { title: 'Canjea tu tarjeta regalo · TaxiCount', h1: 'Canjea tu tarjeta regalo', lead: 'Te han regalado un año de TaxiCount, la app para llevar las cuentas de tu taxi.',
+    code: 'El código de tu tarjeta', go: 'Continuar', bad: 'El código tiene 12 letras y números. Revísalo.', next_h: 'Qué viene ahora',
+    steps: ['Te registras, o entras si ya tienes cuenta.', 'Confirmas el código y tu año queda activado.', 'Entras en la app del móvil con esa misma cuenta.'],
+    play: 'No te pediremos ninguna tarjeta del banco. ¿Ya tienes la app? Entra aquí con la misma cuenta y el año te saldrá también en el móvil.' },
+  ca: { title: 'Bescanvia la teva targeta regal · TaxiCount', h1: 'Bescanvia la teva targeta regal', lead: 'T’han regalat un any de TaxiCount, l’app per portar els comptes del teu taxi.',
+    code: 'El codi de la teva targeta', go: 'Continuar', bad: 'El codi té 12 lletres i números. Revisa’l.', next_h: 'Què ve ara',
+    steps: ['Et registres, o entres si ja tens compte.', 'Confirmes el codi i el teu any queda activat.', 'Entres a l’app del mòbil amb aquest mateix compte.'],
+    play: 'No et demanarem cap targeta del banc. Ja tens l’app? Entra aquí amb el mateix compte i l’any et sortirà també al mòbil.' },
+};
+let lang = 'es';
+try { lang = localStorage.getItem('tc_lang') || ((navigator.language || '').toLowerCase().startsWith('ca') ? 'ca' : 'es'); } catch { /* nada */ }
+if (!TEXT[lang]) lang = 'es';
+const msg = document.getElementById('msg');
+function paint() {
+  document.documentElement.lang = lang; document.title = TEXT[lang].title; msg.hidden = true;
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = TEXT[lang][el.dataset.t];
+  document.getElementById('steps').replaceChildren(...TEXT[lang].steps.map((s) => Object.assign(document.createElement('li'), { textContent: s })));
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+}
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('tc_lang', lang); } catch { /* nada */ } paint(); });
+const input = document.querySelector('[name=code]');
+const clean = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+input.addEventListener('blur', () => { input.value = (clean(input.value).match(/.{1,4}/g) ?? []).join('-'); });
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const c = clean(input.value);
+  if (c.length !== 12) { msg.textContent = TEXT[lang].bad; msg.hidden = false; input.focus(); return; }
+  location.href = `../app/?canjear=${c}`;
+});
+paint();
+</script>
+</body>
+</html>
