@@ -10,7 +10,8 @@
 self.addEventListener('notificationclick', (event) => {
   event.stopImmediatePropagation();
   event.notification.close();
-  const home = self.registration.scope;
+  // El SW vive en …/fcm/ (scope propio): la web es la carpeta de arriba.
+  const home = self.registration.scope.replace(/fcm\/$/, '');
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const mine = wins.find((c) => c.url.startsWith(home));
