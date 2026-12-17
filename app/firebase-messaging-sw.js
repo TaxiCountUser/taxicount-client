@@ -3,6 +3,22 @@
 // recibe los avisos a través de este service worker.
 // Config PÚBLICA de la app web de Firebase «TaxiCount Web» (la misma que
 // lib/config.dart). La versión del SDK = la de firebase_core_web (12.15.0).
+// Al TOCAR un aviso: enfoca la pestaña de ESTA web (o la abre). Va ANTES del SDK
+// de Firebase a propósito: el SDK solo abre el `link` del servidor si es del
+// mismo dominio, y el panel de admin (taxicountuser.github.io) recibía el de la
+// web cliente (www.taxicount.com/app/) → tocar el aviso no hacía nada (2026-12-17).
+self.addEventListener('notificationclick', (event) => {
+  event.stopImmediatePropagation();
+  event.notification.close();
+  const home = self.registration.scope;
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const mine = wins.find((c) => c.url.startsWith(home));
+    if (mine) return mine.focus();
+    return self.clients.openWindow(home);
+  })());
+});
+
 importScripts('https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/12.15.0/firebase-messaging-compat.js');
 
@@ -14,5 +30,5 @@ firebase.initializeApp({
 });
 
 // El aviso (título + texto) lo pinta el navegador solo, porque el servidor lo
-// manda con `notification`. Al tocarlo, abre/enfoca la web (link del servidor).
+// manda con `notification`. Al tocarlo, abre/enfoca la web (handler de arriba).
 firebase.messaging();
